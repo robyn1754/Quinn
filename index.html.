@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUINN</title>
+<style>
+body{background:#15121d;color:#f5eefa;font-family:Arial;text-align:center;padding:25px}
+h1{color:#dc91b5;letter-spacing:5px}
+main{max-width:600px;margin:30px auto;background:#282231;padding:20px;border-radius:18px}
+#chat{height:300px;overflow:auto;text-align:left}
+p{background:#40354b;padding:12px;border-radius:12px}
+input{width:65%;padding:12px;border-radius:10px}
+button{padding:12px;background:#dc91b5;border:0;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>QUINN</h1>
+<p>Ton assistante numérique personnelle</p>
+<main>
+<div id="chat">
+<p>QUINN : Bonsoir. Je suis là. Que souhaites-tu me dire ?</p>
+</div>
+<input id="message" placeholder="Écris-moi...">
+<button onclick="send()">Envoyer</button>
+</main>
+<script>
+function send(){
+let input=document.getElementById('message');
+let t=input.value.trim();
+if(!t)return;
+let chat=document.getElementById('chat');
+chat.innerHTML+='<p>TOI : '+safe(t)+'</p>';
+chat.innerHTML+='<p>QUINN : J’ai bien reçu ton message. Nous construisons mon intelligence progressivement.</p>';
+input.value='';
+chat.scrollTop=chat.scrollHeight;
+}
+function safe(s){
+let d=document.createElement('div');
+d.textContent=s;
+return d.innerHTML;
+}
+</script>
+</body>
+</html>
