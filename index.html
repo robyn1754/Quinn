@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101b"><title>QUINN — IA personnelle</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d16;--panel:#171725;--panel2:#222137;--line:#39364f;--txt:#f4f1fb;--muted:#aaa5be;--violet:#b59aff;--cyan:#83dce4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#30244b,var(--bg) 58%);color:var(--txt);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:16px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.orb{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0e5ff,#a987ff 38%,#382550 72%);box-shadow:0 0 30px #a987ff80}
+h1{font-size:1.25rem;letter-spacing:.2em;margin:0}h2{font-size:1rem;margin:0 0 10px}.sub,.note{color:var(--muted);font-size:.82rem}.tag{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-size:.75rem}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;flex:1}.panel{background:#171725ed;border:1px solid var(--line);border-radius:18px;padding:15px;min-width:0}
+.chat{display:flex;flex-direction:column;min-height:570px}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px 0 14px}
+.msg{max-width:92%;padding:11px 14px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}.me{align-self:flex-end;background:#49396e}
+form.compose{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+input,textarea{width:100%;background:#10101b;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--txt);font:inherit}textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:10px;padding:10px 13px;background:var(--violet);color:#171023;font-weight:700;font:inherit;cursor:pointer}button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}button.red{background:#4b2c3b;color:#ffe0e8}
+.side{display:flex;flex-direction:column;gap:14px}.avatar{height:150px;border-radius:13px;background:radial-gradient(circle at 50% 40%,#5d4b8c,#242039 50%,#11111b 78%);display:grid;place-items:center;overflow:hidden}
+.face{width:72px;height:102px;border-radius:48% 48% 42% 42%;background:linear-gradient(130deg,#eadfff,#9786ba 60%,#332943);position:relative;box-shadow:0 0 38px #c5a6ff88}
+.face:before{content:"";position:absolute;left:12px;right:12px;top:44px;height:5px;background:#28203c;border-radius:50%;box-shadow:0 0 9px #e6d5ff}.face:after{content:"";position:absolute;left:24px;right:24px;top:70px;height:2px;background:#46364e}
+.memory{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;background:#10101b;border:1px solid var(--line);border-radius:9px;padding:8px;margin-top:7px;font-size:.86rem}
+.memory button{padding:2px 9px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row button{flex:1}
+.status{color:var(--cyan);font-size:.8rem}footer{text-align:center;color:var(--muted);font-size:.76rem}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.chat{min-height:480px}main{padding:12px}.side{order:2}}
+</style></head>
+<body><main>
+<header><div class="brand"><div class="orb"></div><div><h1>QUINN</h1><div class="sub">Intelligence artificielle personnelle</div></div></div><span class="tag" id="connection">Vérification…</span></header>
+<div class="grid">
+<section class="panel chat"><h2>Conversation</h2><div class="messages" id="messages"><div class="msg ai">Bonjour. Je suis QUINN. Je suis prête à réfléchir avec toi : avec franchise, tact et curiosité.\n\nJe peux utiliser un véritable modèle IA si le serveur est configuré. Sinon, le mode démonstration reste disponible.</div></div>
+<form class="compose" id="chatForm"><input id="prompt" placeholder="Écris à QUINN…" autocomplete="off" required><button>Envoyer</button></form>
+<div class="row" style="margin-top:8px"><button class="alt" id="speakLast" type="button">🔊 Lire ma dernière réponse</button><button class="alt" id="stopVoice" type="button">■ Arrêter la voix</button></div>
+<p class="note">La voix utilise la synthèse vocale disponible sur ton appareil. La qualité dépend d'Android et du navigateur.</p></section>
+<aside class="side">
+<section class="panel"><h2>Présence numérique</h2><div class="avatar" aria-label="Avatar graphique provisoire de QUINN"><div class="face"></div></div><p><b>Réfléchie · Observatrice · Loyale</b></p><div class="status" id="status">● Interface prête</div><p class="note">Avatar graphique provisoire. Un portrait réaliste animé pourra être ajouté séparément.</p></section>
+<section class="panel"><h2>Mémoire personnelle</h2><p class="note">Les souvenirs sont conservés dans la base locale du serveur. N'ajoute pas d'information sensible sans en avoir réellement besoin.</p>
+<form id="memoryForm"><textarea id="memoryText" placeholder="Écris un souvenir à conserver…" required></textarea><label class="note"><input id="sensitive" type="checkbox" style="width:auto"> Information personnelle sensible (confirmation obligatoire)</label><button style="width:100%;margin-top:8px">Enregistrer le souvenir</button></form>
+<div id="memories"></div><button class="red" id="clearMem" style="width:100%;margin-top:9px">Effacer toute la mémoire</button></section>
+</aside></div>
+<footer>Prototype personnel QUINN. Pas de conscience artificielle : les réponses sont produites par un modèle de langage configuré par l'utilisateur.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), messages=$('#messages');let lastAnswer='';
+function bubble(t,who){let d=document.createElement('div');d.className='msg '+who;d.textContent=t;messages.append(d);messages.scrollTop=messages.scrollHeight}
+async function api(path,opts={}){let r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});let j=await r.json();if(!r.ok)throw Error(j.detail||'Erreur serveur');return j}
+async function health(){try{let h=await api('/api/health');$('#connection').textContent=h.ai_ready?'IA connectée':'Mode démo';$('#status').textContent=h.ai_ready?'● Moteur IA configuré':'● Serveur prêt — moteur IA à configurer';}catch{$('#connection').textContent='Interface seule';$('#status').textContent='● Serveur non connecté';}}
+$('#chatForm').addEventListener('submit',async e=>{e.preventDefault();let p=$('#prompt'),text=p.value.trim();if(!text)return;bubble(text,'me');p.value='';$('#status').textContent='● QUINN réfléchit…';try{let r=await api('/api/chat',{method:'POST',body:JSON.stringify({message:text})});lastAnswer=r.reply;bubble(r.reply,'ai');}catch(err){let fallback="Je n'arrive pas à joindre le serveur. Vérifie que l'application Python est lancée et réessaie.";lastAnswer=fallback;bubble(fallback,'ai');}$('#status').textContent='● Prête';});
+$('#memoryForm').addEventListener('submit',async e=>{e.preventDefault();let text=$('#memoryText').value.trim(),sensitive=$('#sensitive').checked;if(!text)return;if(sensitive&&!confirm("Tu confirmes explicitement l'enregistrement de cette information sensible ?"))return;try{await api('/api/memories',{method:'POST',body:JSON.stringify({text,sensitive,consent:sensitive})});$('#memoryText').value='';$('#sensitive').checked=false;await loadMemories();}catch(err){alert(err.message)}});
+async function loadMemories(){try{let r=await api('/api/memories');let root=$('#memories');root.replaceChildren();if(!r.items.length){root.textContent='Aucun souvenir enregistré.';root.className='note';return;}r.items.forEach(m=>{let row=document.createElement('div');row.className='memory';let span=document.createElement('span');span.textContent=(m.sensitive?'🔒 ':'')+m.text;let b=document.createElement('button');b.className='red';b.textContent='×';b.onclick=async()=>{await api('/api/memories/'+m.id,{method:'DELETE'});loadMemories()};row.append(span,b);root.append(row)})}catch{}}
+$('#clearMem').onclick=async()=>{if(confirm('Effacer tous les souvenirs enregistrés ?')){await api('/api/memories',{method:'DELETE'});loadMemories()}};
+$('#speakLast').onclick=()=>{if(!lastAnswer)return; if(!('speechSynthesis'in window)){alert('Synthèse vocale non disponible sur ce navigateur.');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(lastAnswer);u.lang='fr-FR';u.rate=.92;u.pitch=.94;speechSynthesis.speak(u)};
+$('#stopVoice').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
+health();loadMemories();
+</script></body></html>
